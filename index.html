@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ✨</title>
+  <meta name="description" content="A premium animated birthday surprise page." />
+
+  <!-- Fonts: Playfair Display (headings), Dancing Script (handwritten/script), Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+
+<body data-theme="gold">
+
+  <!-- Ambient canvas layers: stars / sparkles / confetti / fireworks / cursor sparkle trail -->
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
+
+  <div class="theme-switcher" id="themeSwitcher">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme palette" aria-expanded="false">🎨</button>
+    <div class="theme-panel" id="themePanel">
+      <button type="button" class="theme-dot" data-theme="pink" style="--swatch:#e88aa0" aria-label="Pink theme"></button>
+      <button type="button" class="theme-dot" data-theme="purple" style="--swatch:#9b7bd8" aria-label="Purple theme"></button>
+      <button type="button" class="theme-dot" data-theme="blue" style="--swatch:#5fa8e0" aria-label="Blue theme"></button>
+      <button type="button" class="theme-dot" data-theme="gold" style="--swatch:#e8b86d" aria-label="Gold theme"></button>
+      <button type="button" class="theme-dot" data-theme="dark" style="--swatch:#7c6cff" aria-label="Dark theme"></button>
+    </div>
+  </div>
+
+  <!-- ===================== MUSIC PLAYER ===================== -->
+  <div class="music-player" id="musicPlayer">
+    <button type="button" id="musicToggle" class="music-toggle" aria-label="Play music">
+      <span class="music-icon">♪</span>
+    </button>
+    <div class="music-panel">
+      <p class="music-title" id="musicTitle"></p>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5" aria-label="Volume">
+    </div>
+    <audio id="bgMusic" loop preload="metadata"></audio>
+  </div>
+
+  <!-- ===================== 1. LANDING / HERO ===================== -->
+  <section id="landing" class="screen landing">
+    <div class="landing-deco" aria-hidden="true">
+      <span class="balloon b1">🎈</span>
+      <span class="balloon b2">🎈</span>
+      <span class="balloon b3">🎈</span>
+      <span class="balloon b4">🎈</span>
+      <span class="balloon b5">🎈</span>
+    </div>
+
+    <div class="landing-content">
+      <p class="eyebrow" id="landingEyebrow">a little something for</p>
+      <h1 class="landing-name" id="landingName">Name</h1>
+      <p class="landing-sub">A surprise awaits</p>
+
+      <button id="openSurpriseBtn" class="btn btn-primary btn-glow">
+        Click to Open Your Surprise
+      </button>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span> scroll
+    </div>
+  </section>
+
+  <!-- ===================== 2. BIRTHDAY GREETING ===================== -->
+  <section id="greeting" class="screen greeting">
+    <div class="glass-card greeting-card" data-aos="fade-up" data-aos-duration="700">
+      <h2 class="greeting-heading">
+        <span class="typewriter" id="greetingTitle"></span>
+      </h2>
+      <p class="greeting-age" id="greetingAge"></p>
+      <p class="greeting-message" id="greetingMessage"></p>
+    </div>
+  </section>
+
+  <!-- ===================== 3. CUSTOM MESSAGE / SPECIAL WISHES ===================== -->
+  <section id="wishes" class="screen wishes">
+    <h2 class="section-title">Special Wishes <span class="accent-underline"></span></h2>
+    <div class="wishes-grid">
+      <div class="glass-card wish-card" data-aos="fade-right" data-aos-delay="50">
+        <h3>For you, today</h3>
+        <p id="specialWishes"></p>
+      </div>
+      <div class="glass-card wish-card" data-aos="fade-left" data-aos-delay="120">
+        <h3>A memory I hold onto</h3>
+        <p id="memoriesText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. PHOTO GALLERY ===================== -->
+  <section id="gallery" class="screen gallery-section">
+    <h2 class="section-title">Moments Worth Keeping <span class="accent-underline"></span></h2>
+    <div class="gallery-stack-wrap" data-aos="zoom-in-up" data-aos-duration="700"><!-- injected by JS --></div>
+  </section>
+
+  <!-- Lightbox Preview -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-meta">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <span id="lightboxCounter" class="lightbox-counter"></span>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#10095;</button>
+  </div>
+
+  <!-- ===================== 5. ANIMATED LETTER ===================== -->
+  <section id="letter" class="screen letter-section">
+    <h2 class="section-title">A Letter, Just for You <span class="accent-underline"></span></h2>
+    <div class="envelope-wrap" data-aos="fade-up" data-aos-duration="700">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter" id="envelopeLetter">
+          <p id="letterText" class="handwritten"></p>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal" id="envelopeSeal">💌</div>
+      </div>
+      <p class="envelope-hint">tap the envelope to open</p>
+    </div>
+  </section>
+
+  <!-- ===================== 6. REASONS SECTION ===================== -->
+  <section id="reasons" class="screen reasons-section">
+    <h2 class="section-title">10 Reasons You're Amazing <span class="accent-underline"></span></h2>
+    <div class="reasons-grid" id="reasonsGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- ===================== 7. SURPRISE BUTTON ===================== -->
+  <section id="surprise" class="screen surprise-section">
+
+    <!-- Gift box reveal -->
+    <div class="gift-box-wrap">
+      <button id="giftBox" class="gift-box" aria-label="Open gift box">🎁</button>
+      <p id="giftMessage" class="gift-message hidden"></p>
+    </div>
+
+    <div class="wish-box hidden" id="giftWishBox">
+      <label for="giftWishInput" class="wish-label">
+        Mau apa kamu? Tulis di sini ya:
+      </label>
+      <textarea
+        id="giftWishInput"
+        class="wish-input"
+        rows="3"
+        placeholder="Contoh: jajan favorit, jalan santai, atau apa aja..."
+      ></textarea>
+      <button type="button" id="sendWishTelegramBtn" class="btn wish-btn">
+        Kirim
+      </button>
+      <p id="wishStatusMsg" class="wish-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Surprise Popup Modal -->
+  <div class="modal-overlay" id="surpriseModal">
+    <div class="modal glass-card">
+      <button class="modal-close" id="surpriseModalClose" aria-label="Close">&times;</button>
+      <img id="surpriseGif" class="surprise-gif" src="assets/images/surprise.gif" alt="Celebration" loading="lazy">
+      <p id="surpriseMessage" class="surprise-message"></p>
+      <div class="surprise-actions">
+        <a
+          id="downloadSurpriseBtn"
+          class="btn surprise-download-btn"
+          href="assets/images/surprise.gif"
+          download="surprise-safina.gif"
+        >
+          ⬇ Download Foto
+        </a>
+        <p id="surpriseDownloadStatus" class="surprise-download-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 8. CLOSING ===================== -->
+  <section id="closing" class="screen closing-section">
+    <p class="closing-quote" id="aiQuote" data-aos="fade-up"></p>
+    <h2 class="closing-message" id="closingMessage" data-aos="zoom-in" data-aos-delay="100"></h2>
+
+    <div class="cake-stage" id="cakeStage" aria-label="Lentur animated birthday cake">
+      <svg class="cake-svg" viewBox="0 0 260 220" width="260" height="220" role="img" aria-label="Kue ulang tahun lentur">
+        <ellipse class="cake-plate" cx="130" cy="186" rx="88" ry="6" />
+        <g class="flex-group layer-bottom-group">
+          <path class="layer-path layer-bottom-path" d="M 62 154 Q 130 162 198 154 L 198 182 Q 130 188 62 182 Z" />
+        </g>
+        <g class="flex-group layer-top-group">
+          <path class="layer-path layer-top-path" d="M 62 122 Q 130 130 198 122 L 198 152 Q 130 158 62 152 Z" />
+        </g>
+        <g class="flex-group icing-group">
+          <path class="icing-path" d="M 60 112 Q 130 104 200 112 L 200 126 Q 186 125 182 142 Q 177 148 172 140 Q 168 125 148 126 Q 138 126 134 150 Q 129 156 124 148 Q 120 126 96 126 Q 86 126 82 138 Q 77 144 73 136 Q 69 125 60 125 Z" />
+        </g>
+        <g class="candle-group">
+          <rect class="candle-stick" x="126.5" y="76" width="7" height="32" rx="3" />
+          <g class="flame-group">
+            <ellipse class="flame-glow" cx="130" cy="64" rx="11" ry="15" />
+            <path class="flame-core" d="M 130 53 C 135 60, 136 67, 130 72 C 124 67, 125 60, 130 53 Z" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <p id="footerSignature"></p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 650,
+      easing: "ease-out-cubic",
+      once: false,
+      mirror: true,
+      offset: 80
+    });
+  </script>
+</body>
+
+</html>
