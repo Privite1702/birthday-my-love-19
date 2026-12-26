@@ -25,12 +25,12 @@ letter: "Happy birthday ke-19, My Love.\n\nMakasih udah sabar, asik diajak ngobr
 
   // ---- Gallery (ganti src dengan foto kalian & sesuaikan caption) ----
   gallery: [
-    { src: "./img/foto1.jpg", alt: "Salah satu hari favorit" },
-    { src: "./img/foto2.jpg", alt: "Foto yang bikin ingat suasana hari itu" },
-    { src: "./img/foto3.jpg", alt: "Santai di tengah taman" },
-    { src: "./img/foto4.jpg", alt: "Momen santai yang pengen diulang" },
-    { src: "./img/foto5.jpg", alt: "Potongan waktu yang berharga" },
-    { src: "./img/foto6.jpg", alt: "Jejak yang bikin kangen" },
+    { src: "foto1.jpg", alt: "Salah satu hari favorit" },
+    { src: "foto2.jpg", alt: "Foto yang bikin ingat suasana hari itu" },
+    { src: "foto3.jpg", alt: "Santai di tengah taman" },
+    { src: "foto4.jpg", alt: "Momen santai yang pengen diulang" },
+    { src: "foto5.jpg", alt: "Potongan waktu yang berharga" },
+    { src: "foto6.jpg", alt: "Jejak yang bikin kangen" },
   ],
 
   // ---- 10 reasons (singkat, konkret, dan beda sudut pandang) ---------
